@@ -1,0 +1,36 @@
+@startuml
+!pragma layout smetana
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Component.puml
+
+Person(visitor, "Site Visitor", "Answers the questionnaire and gets an instant estimate.")
+Person(owner, "Site Owner", "Receives the structured brief by email.")
+
+System_Boundary(saishobrief, "SaishoBrief") {
+    Container_Boundary(webapp, "Next.js Web App") {
+        Component(ui, "Questionnaire & Estimate UI", "Next.js pages/components", "Renders the questionnaire, shows the instant estimate, and hosts the lead-capture CTA form.")
+        Component(api, "Lead Capture API", "Next.js Route Handler", "Validates the submission, writes the lead as 'pending', and triggers the email send.")
+        Component(engine, "Estimator Engine", "lib/estimate.ts (pure function)", "Scores answers and picks a pricing band. Contains no prices or questions (ADR 003).")
+        Component(config, "Estimator Config", "config/estimator.ts (typed module)", "Questions with scores + pricing bands. Ships with the app; changed via git push (ADR 003).")
+    }
+    ContainerDb(db, "Turso (LibSQL)", "SQLite-compatible, hosted", "Stores leads with an email delivery status flag.")
+    Container(cron, "Email Retry Job", "Vercel Cron (scheduled function)", "Re-sends leads still marked 'pending' after a failed delivery.")
+}
+
+System_Ext(resend, "Resend", "Transactional email delivery API.")
+
+Rel(visitor, ui, "Answers questions, sees estimate, submits CTA")
+Rel(ui, engine, "Requests estimate")
+Rel(engine, config, "Reads questions and pricing bands")
+Rel(ui, api, "Submits captured lead")
+Rel(api, db, "Writes lead (pending), updates status")
+Rel(api, resend, "Sends structured brief", "HTTPS")
+Rel(resend, owner, "Delivers brief email")
+Rel(cron, db, "Reads pending leads")
+Rel(cron, resend, "Retries delivery", "HTTPS")
+
+note bottom of api
+  Spam protection needed at the
+  CTA endpoint: rate limiting +
+  CAPTCHA (e.g. Turnstile)
+end note
+@enduml
