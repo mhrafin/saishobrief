@@ -1,0 +1,24 @@
+@import "tailwindcss";
+
+/* Mirrors Penpot token sets (primitives / semantic / modes-light) */
+@theme {
+  /* Penpot: color.background.2raised → {color.neutral.100} */
+  --color-background-2raised: #f3f3f7;
+  --color-background-1base: #f9f9fd;
+  /* Penpot: color.text.strong → {color.green.900} */
+  --color-text-strong: #142d25;
+}
+
+/* next/font variables are runtime-scoped, so inline the reference
+   (https://tailwindcss.com/docs/compatibility-tools#next-js) */
+@theme inline {
+  /* Penpot: font.family.display → Newsreader, loaded in layout.tsx */
+  --font-display: var(--font-family-display), serif;
+}
+
+/* Penpot: font.size.32 with the Header component's rendered leading/tracking */
+@theme {
+  --text-display: 2rem;
+  --text-display--line-height: calc(4 / 3);
+  --text-display--letter-spacing: 0.24px;
+}
