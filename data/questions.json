@@ -1,0 +1,15 @@
+[
+  {
+    "type": "goal",
+    "name": "What are you trying to launch?",
+    "options": [
+      {
+        "name": "landing",
+        "description": "Single Landing Page",
+        "score": 1
+      },
+      { "id": "multi-page", "name": "Multi-page marketing site", "score": 2 },
+      { "id": "web-app", "name": "Web app with accounts", "score": 4 }
+    ]
+  }
+]
