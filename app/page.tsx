@@ -1,5 +1,5 @@
-import { ArrowRight, Clock } from "lucide-react";
-import FeatureCards from "./components/FeatureCards";
+import { ArrowRight, Clock } from "lucide-react"
+import FeatureCards from "../components/FeatureCards"
 
 export default function Page() {
   return (
@@ -17,12 +17,13 @@ export default function Page() {
             id="estimator-title"
             className="max-w-[642px] font-display text-[2rem] leading-[1.25] tracking-[-0.8px] text-text-strong sm:text-[2.5rem] sm:tracking-[-1px]"
           >
-            Plan your project scope and budget with clear, transparent parameters.
+            Plan your project scope and budget with clear, transparent
+            parameters.
           </h2>
           <p className="mt-3 max-w-[568px] text-base leading-[1.625] text-text-weak">
             Answer 4 straightforward questions regarding your core goals,
-            schedule, and deliverables. You will instantly receive an honest cost
-            range and timeline band—no sales calls or email gates required.
+            schedule, and deliverables. You will instantly receive an honest
+            cost range and timeline band—no sales calls or email gates required.
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <button
@@ -33,7 +34,10 @@ export default function Page() {
               <ArrowRight aria-hidden="true" className="size-4 shrink-0" />
             </button>
             <p className="inline-flex items-center gap-2 px-2 py-1 text-xs leading-[1.5] text-text-weak">
-              <Clock aria-hidden="true" className="size-4 shrink-0 text-brand" />
+              <Clock
+                aria-hidden="true"
+                className="size-4 shrink-0 text-brand"
+              />
               Typical completion time: under 2 minutes
             </p>
           </div>
@@ -44,5 +48,5 @@ export default function Page() {
       </section>
       <FeatureCards />
     </main>
-  );
+  )
 }
