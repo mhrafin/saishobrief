@@ -2,8 +2,8 @@
 
 The estimator is split into two pieces, deliberately separated:
 
-- **Engine** — a pure function `estimate(answers, config)` in `lib/estimate.ts`. It scores the answers and picks a pricing band. It contains no prices and no questions of its own.
-- **Config** — a typed TypeScript module `config/estimator.ts`. It holds the questions (each option carries a `score`) and the pricing bands (`minScore` → cost range + timeline range) in a decision-table shape.
+- **Engine** — a pure function. It scores the answers and picks a pricing band. It contains no prices and no questions of its own.
+- **Config** — a typed TypeScript module that holds the questions and the pricing bands in a decision-table shape.
 
 The engine receives the config as an argument; the app imports the config file and passes it in. The config lives in the repo — changes ship via `git push`, and Vercel auto-deploys. The engine runs client-side, so the instant estimate needs no server round-trip. It is not database-driven.
 
