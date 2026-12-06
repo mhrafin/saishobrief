@@ -1,19 +1,22 @@
 import bandsJson from "../data/bands.json"
 import questionsJson from "../data/questions.json"
 
-type Option = {
+export type Option = {
   name: string
-  description?: string
+  description: string
   score: number
+  duration: string
+  pills?: string[]
 }
 
 type Question = {
-  type: string
-  name: string
+  label: string
+  title: string
+  subtitle: string
   options: Option[]
 }
 
-type Band = {
+export type Band = {
   minScore: number
   cost: { min: number; max: number }
   weeks: { min: number; max: number }

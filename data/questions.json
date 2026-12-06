@@ -1,15 +1,142 @@
 [
   {
-    "type": "goal",
-    "name": "What are you trying to launch?",
+    "label": "Goal",
+    "title": "What are you trying to launch?",
+    "subtitle": "Choose the option that best describes what you want to ship.",
     "options": [
       {
-        "name": "landing",
-        "description": "Single Landing Page",
-        "score": 1
+        "name": "Single landing page",
+        "description": "One focused page to validate the idea",
+        "score": 1,
+        "duration": "1-2 weeks",
+        "pills": ["Fast launch", "1 page"]
       },
-      { "id": "multi-page", "name": "Multi-page marketing site", "score": 2 },
-      { "id": "web-app", "name": "Web app with accounts", "score": 4 }
+      {
+        "name": "Multi-page marketing site",
+        "description": "Several pages covering services and story",
+        "score": 2,
+        "duration": "2-4 weeks",
+        "pills": ["Core pages", "Static"]
+      },
+      {
+        "name": "Marketing site with a blog",
+        "description": "CMS-backed content you can update yourself",
+        "score": 3,
+        "duration": "3-5 weeks",
+        "pills": ["CMS", "Blog"]
+      },
+      {
+        "name": "Web app with accounts",
+        "description": "Logged-in product with user data",
+        "score": 4,
+        "duration": "6-10 weeks",
+        "pills": ["Auth", "Dashboard"]
+      }
+    ]
+  },
+  {
+    "label": "Timeline",
+    "title": "When do you need it live?",
+    "subtitle": "Tell us how much runway we have to plan and build.",
+    "options": [
+      {
+        "name": "No fixed deadline",
+        "description": "Timeline is flexible",
+        "score": 1,
+        "duration": "Flexible",
+        "pills": ["Flexible"]
+      },
+      {
+        "name": "Within 2-3 months",
+        "description": "Comfortable runway for scoping",
+        "score": 2,
+        "duration": "8-12 weeks",
+        "pills": ["Planned"]
+      },
+      {
+        "name": "Within 4-6 weeks",
+        "description": "Tight but workable schedule",
+        "score": 3,
+        "duration": "4-6 weeks",
+        "pills": ["Tight"]
+      },
+      {
+        "name": "ASAP, under 2 weeks",
+        "description": "Launch date is already set",
+        "score": 4,
+        "duration": "Under 2 weeks",
+        "pills": ["Rush"]
+      }
+    ]
+  },
+  {
+    "label": "Deliverables",
+    "title": "How much functionality do you need?",
+    "subtitle": "Select the level of build, content, and integration involved.",
+    "options": [
+      {
+        "name": "A few static pages",
+        "description": "Copy and layout only, no backend",
+        "score": 1,
+        "duration": "1-2 weeks",
+        "pills": ["Static", "No backend"]
+      },
+      {
+        "name": "Contact forms and a CMS",
+        "description": "Lead capture plus editable content",
+        "score": 2,
+        "duration": "2-4 weeks",
+        "pills": ["Forms", "CMS"]
+      },
+      {
+        "name": "Accounts and payments",
+        "description": "Authentication and checkout flows",
+        "score": 3,
+        "duration": "4-6 weeks",
+        "pills": ["Auth", "Payments"]
+      },
+      {
+        "name": "Custom integrations",
+        "description": "Third-party APIs or internal systems",
+        "score": 4,
+        "duration": "6-10 weeks",
+        "pills": ["APIs", "Custom"]
+      }
+    ]
+  },
+  {
+    "label": "Content",
+    "title": "Who is preparing the content?",
+    "subtitle": "Let us know what copy and assets will be ready when we start.",
+    "options": [
+      {
+        "name": "Content is ready to go",
+        "description": "Final copy and assets provided",
+        "score": 1,
+        "duration": "0 weeks",
+        "pills": ["Copy ready", "Assets ready"]
+      },
+      {
+        "name": "Needs light editing",
+        "description": "Draft copy that needs polish",
+        "score": 2,
+        "duration": "1 week",
+        "pills": ["Light edit"]
+      },
+      {
+        "name": "Needs copywriting help",
+        "description": "Structure exists, words are missing",
+        "score": 3,
+        "duration": "2-3 weeks",
+        "pills": ["Copywriting"]
+      },
+      {
+        "name": "Starting from scratch",
+        "description": "No copy, brand or assets yet",
+        "score": 4,
+        "duration": "3-5 weeks",
+        "pills": ["No copy", "No brand"]
+      }
     ]
   }
 ]
