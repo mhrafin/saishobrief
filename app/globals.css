@@ -5,10 +5,14 @@
   /* Penpot: color.background.2raised → {color.neutral.100} */
   --color-background-2raised: #f3f3f7;
   --color-background-1base: #f9f9fd;
+  /* Penpot: color.background.3overlay */
+  --color-background-3overlay: #e2e2e6;
   /* Penpot: color.text.strong → {color.green.900} */
   --color-text-strong: #142d25;
   /* Penpot: color.text.weak → {color.neutral.700} */
   --color-text-weak: #424845;
+  /* Muted metadata text */
+  --color-text-muted: #5b5f65;
   /* Penpot: color.brand → {color.green.800} */
   --color-brand: #2a433a;
 }
