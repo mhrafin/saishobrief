@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SaishoBrief estimator journey</title>
+<style>
+:root {
+  --bg: #fafafc; --surface: #ffffff; --fg: #18182b; --fg-muted: #65657a;
+  --border: #d8d8e4; --accent: #4338ca;
+  --sans: "Hanken Grotesk", Inter, system-ui, -apple-system, sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, monospace;
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px;
+  --s5: 20px; --s6: 24px; --s7: 32px; --s8: 48px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #18182b; --surface: #1f1f36; --fg: #f0f0f8; --fg-muted: #8888a8;
+    --border: #2a2a44; --accent: #7c6ff0;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #18182b; --surface: #1f1f36; --fg: #f0f0f8; --fg-muted: #8888a8;
+  --border: #2a2a44; --accent: #7c6ff0;
+}
+* { box-sizing: border-box; }
+body {
+  font-family: var(--sans); background: var(--bg); color: var(--fg);
+  padding: var(--s7); line-height: 1.5; margin: 0;
+}
+.visual-diagram {
+  margin: 0; padding: var(--s5);
+  background: var(--surface); border-radius: 8px;
+  border: 1px solid var(--border); overflow-x: auto;
+}
+.visual-label {
+  font-family: var(--mono); font-size: 10px; font-weight: 600;
+  color: var(--fg-muted); letter-spacing: 0.06em;
+  margin-bottom: var(--s4); text-transform: uppercase;
+}
+.flow-grid {
+  display: grid;
+  grid-template-columns: auto 16px 1fr 16px 1fr 16px 1fr 16px 1fr 16px 1fr;
+  align-items: center; padding: var(--s3) 0; row-gap: var(--s2);
+}
+.flow-node {
+  padding: var(--s2); background: var(--bg);
+  border: 1px solid var(--border); border-radius: 4px;
+  text-align: center; min-width: 0;
+}
+.flow-node-step { font-family: var(--mono); font-size: 10px; font-weight: 600; color: var(--accent); margin-bottom: 1px; }
+.flow-node-label { font-size: 11px; font-weight: 600; color: var(--fg); }
+.flow-node-detail { font-size: 10px; color: var(--fg-muted); margin-top: 1px; }
+.flow-node-icon { font-family: var(--mono); font-size: 14px; font-weight: 700; color: var(--accent); }
+.flow-start { border-color: var(--accent); border-width: 2px; padding: var(--s2) var(--s3); }
+.flow-end { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 6%, var(--bg)); }
+.flow-arrow { height: 1px; background: var(--border); position: relative; }
+.flow-arrow::after {
+  content: ''; position: absolute; right: 0; top: -3px;
+  border-left: 4px solid var(--border);
+  border-top: 3px solid transparent; border-bottom: 3px solid transparent;
+}
+.flow-gate { text-align: center; padding-top: var(--s1); }
+.flow-gate-connector { width: 1px; height: 10px; background: var(--border); margin: 0 auto; }
+.flow-gate-diamond {
+  width: 10px; height: 10px; background: var(--surface);
+  border: 1px solid var(--border);
+  transform: rotate(45deg); margin: 0 auto 4px;
+}
+.flow-gate-label { font-size: 10px; font-weight: 600; color: var(--fg-muted); }
+.flow-gate-action { font-size: 10px; color: var(--fg-muted); opacity: 0.6; }
+.flow-metric { margin-top: var(--s3); padding-top: var(--s3); border-top: 1px solid var(--border); font-size: 11px; }
+.flow-metric-value { font-weight: 600; color: var(--accent); }
+.flow-metric-label { color: var(--fg-muted); }
+
+/* Document */
+main { max-width: 1040px; margin: 0 auto; }
+h1 {
+  font-size: clamp(1.5rem, 1.1rem + 1.2vw, 2rem);
+  line-height: 1.2; letter-spacing: -0.02em;
+  margin: 0 0 var(--s6); font-weight: 600;
+}
+section { margin-top: var(--s8); }
+h2 {
+  font-size: 1.25rem; line-height: 1.3; letter-spacing: -0.01em;
+  margin: 0 0 var(--s4); padding-top: var(--s4);
+  border-top: 1px solid var(--border); font-weight: 600;
+}
+h3 { font-size: 0.95rem; line-height: 1.4; margin: var(--s6) 0 var(--s2); font-weight: 650; }
+p { margin: 0 0 var(--s3); max-width: 70ch; }
+ul { margin: 0 0 var(--s3); padding-left: var(--s5); }
+li { margin-bottom: var(--s2); max-width: 68ch; }
+li strong { font-weight: 650; }
+table { width: 100%; border-collapse: collapse; margin: var(--s4) 0; font-size: 0.875rem; }
+caption { caption-side: bottom; text-align: left; font-size: 11px; color: var(--fg-muted); padding-top: var(--s2); }
+th, td { text-align: left; vertical-align: top; padding: var(--s2) var(--s3); border-bottom: 1px solid var(--border); }
+th {
+  font-family: var(--mono); font-size: 10px; text-transform: uppercase;
+  letter-spacing: 0.06em; color: var(--fg-muted); font-weight: 600;
+}
+thead th { border-bottom-width: 2px; }
+td:first-child { font-weight: 600; width: 21%; }
+td:last-child { color: var(--fg-muted); width: 23%; }
+code {
+  font-family: var(--mono); font-size: 0.85em;
+  background: color-mix(in srgb, var(--fg) 6%, transparent);
+  padding: 1px 4px; border-radius: 3px;
+}
+a { color: var(--accent); }
+@media (max-width: 900px) {
+  /* The map scrolls sideways before it will crush its nodes. */
+  .flow-grid { min-width: 920px; }
+}
+@media (max-width: 640px) {
+  body { padding: var(--s5); }
+  td:first-child, td:last-child { width: auto; }
+  table { font-size: 0.8125rem; }
+  th, td { padding: var(--s2); }
+}
+</style>
+</head>
+<body>
+<main>
+
+<h1>The SaishoBrief estimator journey</h1>
+
+<div class="visual-diagram">
+  <div class="visual-label">Flow: cold visit → qualified brief</div>
+  <div class="flow-grid">
+    <div class="flow-node flow-start">
+      <div class="flow-node-icon">◎</div>
+      <div class="flow-node-label">Landing page</div>
+    </div>
+    <div class="flow-arrow"></div>
+    <div class="flow-node">
+      <div class="flow-node-step">1</div>
+      <div class="flow-node-label">Four questions</div>
+      <div class="flow-node-detail">Goal · Timeline · Deliverables · Content</div>
+    </div>
+    <div class="flow-arrow"></div>
+    <div class="flow-node">
+      <div class="flow-node-step">2</div>
+      <div class="flow-node-label">Your estimate</div>
+      <div class="flow-node-detail">Cost + timeline range</div>
+    </div>
+    <div class="flow-arrow"></div>
+    <div class="flow-node">
+      <div class="flow-node-step">3</div>
+      <div class="flow-node-label">Quote request</div>
+      <div class="flow-node-detail">Name · email · message</div>
+    </div>
+    <div class="flow-arrow"></div>
+    <div class="flow-node">
+      <div class="flow-node-step">4</div>
+      <div class="flow-node-label">Confirmation</div>
+      <div class="flow-node-detail">Receipt + next step</div>
+    </div>
+    <div class="flow-arrow"></div>
+    <div class="flow-node flow-end">
+      <div class="flow-node-step">✓</div>
+      <div class="flow-node-label">Brief in the inbox</div>
+      <div class="flow-node-detail">Structured · reply-ready</div>
+    </div>
+    <div class="flow-gate" style="grid-column: 5; grid-row: 2;">
+      <div class="flow-gate-connector"></div>
+      <div class="flow-gate-diamond"></div>
+      <div class="flow-gate-label">Wants a precise quote?</div>
+      <div class="flow-gate-action">No → leaves with the estimate</div>
+    </div>
+    <div class="flow-gate" style="grid-column: 7; grid-row: 2;">
+      <div class="flow-gate-connector"></div>
+      <div class="flow-gate-diamond"></div>
+      <div class="flow-gate-label">Request sent?</div>
+      <div class="flow-gate-action">No → inline error, data kept</div>
+    </div>
+  </div>
+  <div class="flow-metric">
+    <span class="flow-metric-value">4 questions · under 2 minutes</span>
+    <span class="flow-metric-label">from the landing promise to an estimate, before any email</span>
+  </div>
+</div>
+
+<section aria-labelledby="problem">
+  <h2 id="problem">Problem Statement</h2>
+  <p>SaishoBrief answers one question before any sales conversation: roughly what will this cost, and how long will it take? A prospective client arrives with an idea and a budget worry, answers four questions about scope, timing, deliverables and content, and sees a cost and timeline range immediately. The estimate is free of an email gate; a precise quote is the optional next step.</p>
+  <p>The journey starts at the landing page's “Start Project Estimator” action, or at a direct <code>/estimate</code> link, and ends in one of two places: a confirmation screen, with a structured brief on its way to the studio owner's inbox, or the estimate screen itself, where a visitor who does not want a quote can stop. The product brief sets the stakes: turn cold traffic into a pre-briefed lead, without becoming a CRM, with email as the owner's only channel (<code>docs/README.md</code>; ADR 002). The flow's job is to make the estimate feel worth trusting and the request feel worth making, without either one becoming a gate.</p>
+</section>
+
+<section aria-labelledby="context">
+  <h2 id="context">User Context &amp; Variations</h2>
+  <ul>
+    <li><strong>First-time visitor from the landing page.</strong> Arrives with the promise: four questions, under two minutes, no email gate. The estimator restates that promise once on the first question, then gets out of the way.</li>
+    <li><strong>Direct or shared link.</strong> No landing context. The first question carries the one-line promise, and the progress frame makes the length legible; nothing assumes the marketing page was seen.</li>
+    <li><strong>Returning in the same tab.</strong> Answers and position persist for the tab's lifetime. Opening <code>/estimate</code> resumes at the saved screen with prior selections; the landing call to action reads “Continue your estimate” and names the step. Closing the tab clears it. No accounts, no cross-device resume.</li>
+    <li><strong>Editing an earlier answer from the estimate.</strong> Choosing Edit on an answer row reopens that question with its selection; the primary action becomes “Update estimate” and returns to the estimate rather than advancing. Back returns to the estimate, not the prior question.</li>
+    <li><strong>Visitor who declines the quote.</strong> The estimate is a complete ending: no modal, no second ask, no email field. The request path is present but not coercive, and a quiet line acknowledges the range is theirs to keep.</li>
+    <li><strong>Visitor whose deadline is tighter than the range.</strong> If “ASAP, under 2 weeks” meets a band whose minimum is longer, the estimate names the conflict and frames the quote conversation around scope trade-offs instead of silently missing the date.</li>
+    <li><strong>Mobile visitor.</strong> One question per screen, single-column options, the primary action within thumb reach after the last option; each step lands back at the question heading; form fields get the right keyboard and autofill.</li>
+    <li><strong>Keyboard, screen reader, reduced motion.</strong> No auto-advance; each step moves focus to the heading and announces the new step; selection uses a native radio; motion collapses to an instant change.</li>
+    <li><strong>Flaky connection at submission.</strong> The request shows progress; a failure keeps every field and the estimate context and offers a retry that sends the same request, not a duplicate brief.</li>
+  </ul>
+</section>
+
+<section aria-labelledby="flow">
+  <h2 id="flow">Screen-by-Screen Flow</h2>
+  <p>The four questions share one shell: the progress header, the question, four option cards, and one primary action. The shell is described once; the steps follow in order.</p>
+
+  <h3>Landing page</h3>
+  <p>The landing page turns a cold visitor into someone willing to spend two minutes. The hero makes the promise concrete — four questions, under two minutes, no sales call or email gate — and the feature cards answer the obvious objection: where do the numbers come from? The call to action leads to step 1. A returning visitor with saved progress sees “Continue your estimate” instead, with the step it will resume at. The only flow defect in the current page is the feature card promising “Download the dossier directly”: this journey produces no download (see Open Questions); until that is settled, the copy overpromises. The journey begins here, and a visitor who leaves without starting loses nothing.</p>
+
+  <h3>The question shell</h3>
+  <p>One decision per screen keeps the comparison focused and the length legible. The progress header names the four stages, marks completed ones with a check, and lets a completed step be reopened; future steps stay inert. The question title and subtitle set the decision in plain terms, and the four cards compare options by outcome rather than by technology. Selecting a card is reversible until Continue; Continue is always present, so a keyboard user can reach it without hunting for a state change. Pressing Continue with nothing chosen surfaces a short prompt and moves focus to the options rather than doing nothing silently. Back returns to the previous screen with answers intact, and the browser's Back matches it because each screen is its own history entry. A step change lands at the heading, announces the new step, resets scroll to that heading, and locks the action until the transition finishes. A visible exit to the landing page is always available; the current static header offers none when the estimator is reached directly.</p>
+  <p>The primary action is the only way forward. No auto-advance on selection: a mis-tap is recoverable before it becomes an answer, and keyboard arrow keys can move through the radio group without committing a screen change.</p>
+
+  <h3>Goal (step 1)</h3>
+  <p>This is the largest driver of both cost and time, and the easiest for a non-technical visitor to answer: what are you trying to launch? The options run from a single landing page to a web app with accounts, ordered by scope, each described in outcome terms and tagged with a build duration and capability pills. The duration is build time and informs the choice without being additive with the other answers. Nothing auto-advances; the visitor can compare, change their mind, and continue when ready. On this step only, the shell restates the promise — four questions, about two minutes, estimate before any email — for visitors who arrived by link.</p>
+
+  <h3>Timeline (step 2)</h3>
+  <p>Urgency changes what the work costs and whether the date is plausible, so this answer moves the band. The options are deadline bands, not build durations. The card's clock chip needs a change here: it currently repeats the option in weeks (“Within 4–6 weeks” beside “4–6 weeks”) or shows a build time that is not what the question asks. On this step it should be omitted or relabeled as the deadline; keeping it as a build duration makes the answer look like an output. The option descriptions already carry the trade-off; the estimate later reflects it.</p>
+
+  <h3>Deliverables (step 3)</h3>
+  <p>Functionality is the hardest thing for a prospective client to self-assess, so the option descriptions do the work: static pages, forms and a CMS, accounts and payments, custom integrations. The duration chip is build time and helps the comparison. This step frequently clarifies the Goal answer, so Back to Goal is a normal move, not an error; answers survive it. Selection and Continue behave exactly as on the previous steps, with no extra validation.</p>
+
+  <h3>Content (step 4)</h3>
+  <p>Readiness is last because it is the least technical question, and because it is the one visitors most often answer honestly once they are invested. The options run from content ready to starting from scratch; the clock chip is prep time and should be labeled as such rather than read as build time. The primary action changes to “See my estimate” — the flow's one label change — so the last step announces the payoff rather than asking for one more Continue. Pressing it computes the band on the client and moves to the estimate with no artificial loading.</p>
+  <h3>The estimate</h3>
+  <p>This is the payoff and the trust moment. It shows a cost range and a timeline range, formatted in the studio's currency, beside the four answers that produced them — never the internal scores, which would invite gaming and look arbitrary. The numbers are a band because four answers cannot support a single number; a point estimate would imply precision the tool does not have. A short line states that this is a planning range, not a binding quote, and that a precise quote follows a scope conversation. Another line says where the range comes from, grounded in the studio's completed work if the claim can be substantiated; no invented precision.</p>
+  <p>No email field, no gate; the landing promise holds. The primary action is “Get a precise quote”, with a note that the answers travel with the request. Secondary paths: Edit on each answer row, a “Start over” that asks for confirmation once answers exist, and a quiet way back to the site. A visitor who is done can simply stop; a short line acknowledges the range is theirs to keep, and nothing chases them. If the chosen deadline is tighter than the band's minimum, a caution names the conflict — your target date is tighter than this range — and points the quote conversation at what could be staged or cut, rather than letting the screen contradict their answer in silence.</p>
+  <p>Editing an answer from this screen returns here after the change, recomputes, and announces the updated range; the primary action on the edited question reads “Update estimate”. Opening a result without all four answers sends the visitor to the first unanswered question with a short note, rather than guessing or showing a partial range.</p>
+
+  <h3>Quote request</h3>
+  <p>The only data capture in the journey. The price of a precise quote is a name, an email address, and an optional message; nothing is asked that the tool already knows. The estimate and the four answers sit above the form so the visitor sees exactly what will be sent — the form is a cover note, not a second questionnaire. Validation is inline and on submit: errors name the field, keep every value, and focus the first invalid field. The submit label says what happens (“Request my quote”), the pending state says it is sending, and the button cannot fire twice.</p>
+  <p>A short line states that the email is only used to reply — no list, no CRM — because the product's promise is a reply, not a relationship. Back returns to the estimate with the form's text preserved while the tab lives. A failed send keeps everything and offers a retry of the same request; a success moves to confirmation. If the answers are edited after the form was started, the summary and the sent brief use the latest answers; the typed fields persist.</p>
+
+  <h3>Confirmation</h3>
+  <p>Closes the loop. It says the brief was received, repeats the estimate as a receipt, names the email address the reply will go to, and states the next step: the owner reads the brief and replies by email. It makes no response-time promise the studio has not made. The estimate here is frozen — no Edit links — because changing answers would not update what was already sent.</p>
+  <p>Actions are “Start a new estimate” and “Back to home”. A new estimate is explicitly a new request and does not amend the sent one; the old brief still stands. Refreshing the confirmation does not resend, and Back returns to the estimate, not the submitted form. A confirmation URL opened without a receipt returns to a fresh estimate; the receipt belongs to the tab that sent it.</p>
+</section>
+
+<section aria-labelledby="specs">
+  <h2 id="specs">Interaction Specifications</h2>
+  <table>
+    <caption>The estimate itself is computed on the client; only the quote request waits on a network.</caption>
+    <thead>
+      <tr><th scope="col">Moment</th><th scope="col">What changes</th><th scope="col">Timing</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Select an option</td><td>Card takes the selected state, the radio checks, and Continue becomes the obvious next action.</td><td>150ms ease-out; no auto-advance.</td></tr>
+      <tr><td>Continue with no answer</td><td>A short prompt appears and focus moves to the option group, so nothing happens silently.</td><td>Immediate.</td></tr>
+      <tr><td>Continue to the next step</td><td>The screen changes, progress advances, focus lands on the new heading, scroll resets to it, and the action locks until the change is done.</td><td>200–250ms; progress bar 300ms.</td></tr>
+      <tr><td>Back</td><td>The previous screen returns with its selection; in-page Back and browser Back agree.</td><td>Immediate, or the same transition in reverse.</td></tr>
+      <tr><td>Edit from the estimate</td><td>That question opens with its selection; the primary label reads “Update estimate”; Continue returns to the estimate, not forward.</td><td>Same step transition.</td></tr>
+      <tr><td>Estimate appears</td><td>The ranges and answer summary appear together; a polite announcement names the band for screen readers.</td><td>300ms fade or slide; no fake loading; instant with reduced motion.</td></tr>
+      <tr><td>Estimate recomputes</td><td>The new range replaces the old and is announced; the rest of the screen stays put.</td><td>300ms; no count-up animation.</td></tr>
+      <tr><td>Submit quote request</td><td>Inline validation runs; the first invalid field takes focus; the button enters a sending state; success replaces the form.</td><td>Validate on submit, then on blur after the first attempt; pending until the server responds.</td></tr>
+      <tr><td>Submission fails</td><td>An error sits near the action; every field and the estimate context survives; retry sends the same request.</td><td>Immediate; no data loss.</td></tr>
+      <tr><td>Confirmation</td><td>The form is replaced in history; Back goes to the estimate; refreshing does not resubmit.</td><td>Immediate.</td></tr>
+      <tr><td>Start over</td><td>An inline confirmation clears the answers and returns to step 1.</td><td>Immediate.</td></tr>
+      <tr><td>Reduced motion</td><td>Transitions become an instant change, the progress bar jumps, and the result appears without motion.</td><td>0ms.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section aria-labelledby="channels">
+  <h2 id="channels">Multi-Channel Map</h2>
+  <p><strong>Web to the owner's inbox.</strong> On submit, the visitor's name, email address, optional message, four answer labels, estimate band, and a timestamp pass to the studio as one structured brief. The lead is written to the database before the email is sent; if the email fails, a daily retry delivers it later, so the confirmation remains true when it appears. The brief is replyable: the owner answers the visitor's address directly.</p>
+  <p><strong>The owner's reply.</strong> The second and last handoff is from the owner's inbox to the visitor's email. It happens outside the product; the confirmation sets it up by naming the address the reply will use and by promising no time the studio has not committed to.</p>
+  <p><strong>What does not pass.</strong> There is no SMS, push, chat, or dashboard. Answers are not encoded in a URL, so sharing the estimator link shares the tool, not someone else's result. Progress is tab-scoped: switching devices starts the four questions over, and the quote request is short enough that no account is introduced to prevent it.</p>
+</section>
+
+<section aria-labelledby="open">
+  <h2 id="open">Open Questions</h2>
+  <ul>
+    <li>Does “walk away with an estimate” need a portable copy — a download, a print view, or an email to the visitor — or is the on-screen result enough? The landing page currently promises “Download the dossier directly”, which this journey does not deliver; the flow needs either the artifact or the promise removed.</li>
+    <li>Should the visitor receive an email receipt of the brief, or is the confirmation screen the receipt? A receipt adds a second email path; the current design keeps the owner's reply as the only email the visitor receives.</li>
+  </ul>
+</section>
+</main>
+</body>
+</html>
