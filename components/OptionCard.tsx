@@ -49,7 +49,7 @@ export default function OptionCard({
       />
 
       <span
-        className={`relative flex h-full w-full flex-col overflow-hidden rounded-xl p-5 shadow-xs ring-1 transition-[background-color,box-shadow] duration-150 ease-out peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-brand motion-reduce:transition-none sm:min-h-54 ${
+        className={`relative flex h-full w-full flex-col overflow-hidden rounded-xl p-5 shadow-xs ring-1 transition-[background-color,box-shadow] duration-150 ease-out peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-brand motion-reduce:transition-none ${
           selected
             ? "bg-background-2raised ring-brand/40"
             : "bg-white ring-transparent hover:bg-background-2raised/60 hover:shadow-sm hover:ring-background-3overlay active:bg-background-2raised"

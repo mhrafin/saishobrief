@@ -211,7 +211,7 @@ export default function StepScreen({
           role="radiogroup"
           aria-labelledby={titleId}
           aria-describedby={error ? `${subtitleId} ${errorId}` : subtitleId}
-          className="mt-6 grid grid-cols-1 gap-3"
+          className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2"
         >
           {question.options.map((option) => (
             <OptionCard
