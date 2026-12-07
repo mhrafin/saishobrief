@@ -1,22 +1,22 @@
 [
   {
     "minScore": 4,
-    "cost": { "min": 1500, "max": 3000 },
+    "cost": { "min": 150000, "max": 300000 },
     "weeks": { "min": 2, "max": 4 }
   },
   {
     "minScore": 7,
-    "cost": { "min": 3000, "max": 6000 },
+    "cost": { "min": 300000, "max": 600000 },
     "weeks": { "min": 4, "max": 7 }
   },
   {
     "minScore": 10,
-    "cost": { "min": 6000, "max": 11000 },
+    "cost": { "min": 600000, "max": 1200000 },
     "weeks": { "min": 6, "max": 10 }
   },
   {
     "minScore": 13,
-    "cost": { "min": 11000, "max": 18000 },
+    "cost": { "min": 1200000, "max": 2500000 },
     "weeks": { "min": 8, "max": 13 }
   }
 ]

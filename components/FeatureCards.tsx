@@ -11,22 +11,22 @@ const FEATURES: Feature[] = [
   {
     title: "Instant Results",
     description:
-      "See calculated cost allocations and realistic delivery milestones immediately upon step four completion.",
+      "See a cost band and realistic delivery range as soon as you finish the fourth question.",
     footnote: "Direct synthesis",
     icon: Gauge,
   },
   {
     title: "Rules-Based Guidance",
     description:
-      "Calibrated using past 18 months of completed boutique studio briefs, craft standards, and technical velocity.",
-    footnote: "Empirical tiers",
+      "Built from a fixed scope and pricing table, so the same four answers always produce the same range.",
+    footnote: "Consistent tiers",
     icon: DraftingCompass,
   },
   {
     title: "Zero Obligation",
     description:
-      "Completely free to explore scenarios. Download the dossier directly or transition smoothly into a formal engagement.",
-    footnote: "100% Client-side",
+      "Explore the estimate on screen with no sign-up or email gate. Ask for a precise quote only if the range works for you.",
+    footnote: "No email required",
     icon: Lock,
   },
 ];

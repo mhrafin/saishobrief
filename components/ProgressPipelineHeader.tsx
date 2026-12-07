@@ -1,27 +1,32 @@
-import { Check } from "lucide-react";
-import { questions } from "../config/types";
+import { Check } from "lucide-react"
+import { questions } from "../config/types"
 
 export type ProgressPipelineHeaderProps = {
-  currentStep: number;
-  phaseTitle?: string;
-  steps?: string[];
-};
+  currentStep: number
+  completedSteps?: number[]
+  onStepSelect?: (stepNumber: number) => void
+  phaseTitle?: string
+  steps?: string[]
+}
 
 // Steps follow data/questions.json; pass `steps` only for a non-question flow.
-const DEFAULT_STEPS = questions.map((question) => question.label);
+const DEFAULT_STEPS = questions.map((question) => question.label)
 
 export default function ProgressPipelineHeader({
   currentStep,
+  completedSteps = [],
+  onStepSelect,
   phaseTitle,
   steps = DEFAULT_STEPS,
 }: ProgressPipelineHeaderProps) {
-  if (steps.length === 0) return null;
+  if (steps.length === 0) return null
 
   const requestedStep = Number.isFinite(currentStep)
     ? Math.trunc(currentStep)
-    : 1;
-  const activeStep = Math.min(Math.max(requestedStep, 1), steps.length);
-  const progress = (activeStep / steps.length) * 100;
+    : 1
+  const activeStep = Math.min(Math.max(requestedStep, 1), steps.length)
+  const progress = (activeStep / steps.length) * 100
+  const completed = new Set(completedSteps)
 
   return (
     <section
@@ -40,10 +45,7 @@ export default function ProgressPipelineHeader({
             {phaseTitle ?? steps[activeStep - 1]}
           </p>
         </div>
-        <p
-          aria-live="polite"
-          className="shrink-0 text-xs leading-4 font-semibold tracking-[0.02em] text-text-muted"
-        >
+        <p className="shrink-0 text-xs leading-4 font-semibold tracking-[0.02em] text-text-muted">
           Step {activeStep} of {steps.length}
         </p>
       </div>
@@ -63,18 +65,16 @@ export default function ProgressPipelineHeader({
         />
       </div>
 
-      <ol className="flex gap-2 pt-1">
+      <ol className="flex gap-1.5 pt-1 sm:gap-2">
         {steps.map((step, index) => {
-          const stepNumber = index + 1;
-          const isComplete = stepNumber < activeStep;
-          const isCurrent = stepNumber === activeStep;
+          const stepNumber = index + 1
+          const isComplete = completed.has(stepNumber)
+          const isCurrent = stepNumber === activeStep
+          const canOpen =
+            isComplete && !isCurrent && typeof onStepSelect === "function"
 
-          return (
-            <li
-              key={`${stepNumber}-${step}`}
-              aria-current={isCurrent ? "step" : undefined}
-              className="flex min-w-0 flex-1 items-center gap-1"
-            >
+          const content = (
+            <>
               <span
                 aria-hidden="true"
                 className={`flex size-4 shrink-0 items-center justify-center rounded-full text-[11px] leading-none font-bold tracking-wider ${
@@ -92,7 +92,7 @@ export default function ProgressPipelineHeader({
                 )}
               </span>
               <span
-                className={`truncate text-xs leading-4 tracking-[0.02em] ${
+                className={`sr-only min-w-0 truncate text-xs leading-4 tracking-[0.02em] sm:not-sr-only sm:block sm:flex-1 ${
                   isCurrent
                     ? "font-bold text-text-strong"
                     : isComplete
@@ -103,10 +103,35 @@ export default function ProgressPipelineHeader({
                 {isComplete && <span className="sr-only">Completed: </span>}
                 {step}
               </span>
+            </>
+          )
+
+          return (
+            <li
+              key={`${stepNumber}-${step}`}
+              className="flex min-w-0 flex-1 items-center"
+            >
+              {canOpen ? (
+                <button
+                  type="button"
+                  onClick={() => onStepSelect(stepNumber)}
+                  aria-label={`Open step ${stepNumber}, ${step}`}
+                  className="flex min-h-11 min-w-0 flex-1 items-center gap-1 rounded-md px-0.5 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand sm:min-h-0"
+                >
+                  {content}
+                </button>
+              ) : (
+                <span
+                  aria-current={isCurrent ? "step" : undefined}
+                  className="flex min-h-11 min-w-0 flex-1 items-center gap-1 sm:min-h-0"
+                >
+                  {content}
+                </span>
+              )}
             </li>
-          );
+          )
         })}
       </ol>
     </section>
-  );
+  )
 }

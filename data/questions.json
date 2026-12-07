@@ -1,140 +1,180 @@
 [
   {
+    "id": "goal",
     "label": "Goal",
     "title": "What are you trying to launch?",
     "subtitle": "Choose the option that best describes what you want to ship.",
     "options": [
       {
+        "id": "landing-page",
         "name": "Single landing page",
         "description": "One focused page to validate the idea",
         "score": 1,
-        "duration": "1-2 weeks",
+        "duration": "1–2 weeks",
+        "durationKind": "build",
         "pills": ["Fast launch", "1 page"]
       },
       {
+        "id": "marketing-site",
         "name": "Multi-page marketing site",
         "description": "Several pages covering services and story",
         "score": 2,
-        "duration": "2-4 weeks",
+        "duration": "2–4 weeks",
+        "durationKind": "build",
         "pills": ["Core pages", "Static"]
       },
       {
+        "id": "marketing-site-cms",
         "name": "Marketing site with a blog",
         "description": "CMS-backed content you can update yourself",
         "score": 3,
-        "duration": "3-5 weeks",
+        "duration": "3–5 weeks",
+        "durationKind": "build",
         "pills": ["CMS", "Blog"]
       },
       {
+        "id": "web-app",
         "name": "Web app with accounts",
         "description": "Logged-in product with user data",
         "score": 4,
-        "duration": "6-10 weeks",
+        "duration": "6–10 weeks",
+        "durationKind": "build",
         "pills": ["Auth", "Dashboard"]
       }
     ]
   },
   {
+    "id": "timeline",
     "label": "Timeline",
     "title": "When do you need it live?",
     "subtitle": "Tell us how much runway we have to plan and build.",
     "options": [
       {
+        "id": "flexible",
         "name": "No fixed deadline",
         "description": "Timeline is flexible",
         "score": 1,
         "duration": "Flexible",
+        "durationKind": "none",
+        "deadlineWeeks": null,
         "pills": ["Flexible"]
       },
       {
-        "name": "Within 2-3 months",
+        "id": "two-three-months",
+        "name": "Within 2–3 months",
         "description": "Comfortable runway for scoping",
         "score": 2,
-        "duration": "8-12 weeks",
+        "duration": "8–12 weeks",
+        "durationKind": "none",
+        "deadlineWeeks": 12,
         "pills": ["Planned"]
       },
       {
-        "name": "Within 4-6 weeks",
+        "id": "four-six-weeks",
+        "name": "Within 4–6 weeks",
         "description": "Tight but workable schedule",
         "score": 3,
-        "duration": "4-6 weeks",
+        "duration": "4–6 weeks",
+        "durationKind": "none",
+        "deadlineWeeks": 6,
         "pills": ["Tight"]
       },
       {
+        "id": "asap",
         "name": "ASAP, under 2 weeks",
         "description": "Launch date is already set",
         "score": 4,
         "duration": "Under 2 weeks",
+        "durationKind": "none",
+        "deadlineWeeks": 2,
         "pills": ["Rush"]
       }
     ]
   },
   {
+    "id": "deliverables",
     "label": "Deliverables",
     "title": "How much functionality do you need?",
     "subtitle": "Select the level of build, content, and integration involved.",
     "options": [
       {
+        "id": "static",
         "name": "A few static pages",
         "description": "Copy and layout only, no backend",
         "score": 1,
-        "duration": "1-2 weeks",
+        "duration": "1–2 weeks",
+        "durationKind": "build",
         "pills": ["Static", "No backend"]
       },
       {
+        "id": "forms-cms",
         "name": "Contact forms and a CMS",
         "description": "Lead capture plus editable content",
         "score": 2,
-        "duration": "2-4 weeks",
+        "duration": "2–4 weeks",
+        "durationKind": "build",
         "pills": ["Forms", "CMS"]
       },
       {
+        "id": "accounts-payments",
         "name": "Accounts and payments",
         "description": "Authentication and checkout flows",
         "score": 3,
-        "duration": "4-6 weeks",
+        "duration": "4–6 weeks",
+        "durationKind": "build",
         "pills": ["Auth", "Payments"]
       },
       {
+        "id": "custom-integrations",
         "name": "Custom integrations",
         "description": "Third-party APIs or internal systems",
         "score": 4,
-        "duration": "6-10 weeks",
+        "duration": "6–10 weeks",
+        "durationKind": "build",
         "pills": ["APIs", "Custom"]
       }
     ]
   },
   {
+    "id": "content",
     "label": "Content",
     "title": "Who is preparing the content?",
     "subtitle": "Let us know what copy and assets will be ready when we start.",
     "options": [
       {
+        "id": "ready",
         "name": "Content is ready to go",
         "description": "Final copy and assets provided",
         "score": 1,
-        "duration": "0 weeks",
+        "duration": "Ready now",
+        "durationKind": "prep",
         "pills": ["Copy ready", "Assets ready"]
       },
       {
+        "id": "light-edit",
         "name": "Needs light editing",
         "description": "Draft copy that needs polish",
         "score": 2,
         "duration": "1 week",
+        "durationKind": "prep",
         "pills": ["Light edit"]
       },
       {
+        "id": "copywriting",
         "name": "Needs copywriting help",
         "description": "Structure exists, words are missing",
         "score": 3,
-        "duration": "2-3 weeks",
+        "duration": "2–3 weeks",
+        "durationKind": "prep",
         "pills": ["Copywriting"]
       },
       {
+        "id": "scratch",
         "name": "Starting from scratch",
         "description": "No copy, brand or assets yet",
         "score": 4,
-        "duration": "3-5 weeks",
+        "duration": "3–5 weeks",
+        "durationKind": "prep",
         "pills": ["No copy", "No brand"]
       }
     ]

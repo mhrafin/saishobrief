@@ -15,6 +15,33 @@
   --color-text-muted: #5b5f65;
   /* Penpot: color.brand → {color.green.800} */
   --color-brand: #2a433a;
+  /* Penpot: color.green.100 → selected option chip tint */
+  --color-brand-soft: #cce9dc;
+  /* Screen entry motion; only used behind motion-safe */
+  --animate-step-in: step-in 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-result-in: result-in 300ms cubic-bezier(0.22, 1, 0.36, 1) both;
+
+  @keyframes step-in {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes result-in {
+    from {
+      opacity: 0;
+      transform: translateY(12px) scale(0.995);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
 }
 
 /* next/font variables are runtime-scoped, so inline the reference

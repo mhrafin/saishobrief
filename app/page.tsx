@@ -1,6 +1,6 @@
-import { ArrowRight, Clock } from "lucide-react"
-import Link from "next/link"
+import { Clock } from "lucide-react"
 import FeatureCards from "../components/FeatureCards"
+import StartEstimatorButton from "../components/StartEstimatorButton"
 
 export default function Page() {
   return (
@@ -27,15 +27,7 @@ export default function Page() {
             cost range and timeline band—no sales calls or email gates required.
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-3">
-            <Link href="/estimate">
-              <button
-                type="button"
-                className="inline-flex h-12 items-center gap-3 rounded-lg bg-brand px-8 text-sm font-semibold tracking-[0.025em] text-background-2raised focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
-              >
-                Start Project Estimator
-                <ArrowRight aria-hidden="true" className="size-4 shrink-0" />
-              </button>
-            </Link>
+            <StartEstimatorButton />
 
             <p className="inline-flex items-center gap-2 px-2 py-1 text-xs leading-[1.5] text-text-weak">
               <Clock
